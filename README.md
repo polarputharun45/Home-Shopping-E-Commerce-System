@@ -1,4 +1,4 @@
-# 🛒 Perishable E-Commerce Shopping System
+# 🛒 HOME SHOPPING E-Commerce Shopping System
 
 A full-stack **E-Commerce Web Application** developed using **Spring Boot**, **Spring Security**, **Hibernate (JPA)**, **JSP**, and **MySQL**. The application provides a seamless shopping experience for customers while enabling administrators to efficiently manage products, categories, and customers through a secure dashboard.
 
@@ -6,7 +6,7 @@ A full-stack **E-Commerce Web Application** developed using **Spring Boot**, **S
 
 ## 📖 Overview
 
-The **Perishable E-Commerce Shopping System** is designed to simplify online grocery shopping. It follows the **MVC architecture** and implements **role-based authentication** using Spring Security.
+The **HOME SHOPPING E-Commerce Shopping System** is designed to simplify online grocery shopping. It follows the **MVC architecture** and implements **role-based authentication** using Spring Security.
 
 The application consists of two separate modules:
 
