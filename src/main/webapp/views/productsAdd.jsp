@@ -19,13 +19,21 @@
 	crossorigin="anonymous">
 <title>Document</title>
 </head>
-<body>
-	<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<body
+style="
+background:#f4f6f9;
+font-family:'Segoe UI',sans-serif;">
+	<nav class="navbar navbar-expand-lg navbar-dark"
+     style="background:#131921;">
 		<div class="container-fluid">
-			<a class="navbar-brand" href="#"> <img
-				th:src="@{/images/logo.png}" src="../static/images/logo.png"
-				width="auto" height="40" class="d-inline-block align-top" alt="" />
-			</a>
+			<a class="navbar-brand"
+   href="/admin/Dashboard"
+   style="
+   color:#ff9900;
+   font-size:28px;
+   font-weight:bold;">
+   Home Shopping Admin
+</a>
 			<button class="navbar-toggler" type="button" data-toggle="collapse"
 				data-target="#navbarSupportedContent"
 				aria-controls="navbarSupportedContent" aria-expanded="false"
@@ -46,8 +54,17 @@
 			</div>
 		</div>
 	</nav><br>
-	<div class="jumbotron container border border-info">
-		<h3>Add a new Product</h3>
+	<div class="container mt-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+		
+	
+
+<h2 class="mb-4 text-center">
+ Add New Product
+</h2>
 		<form action="/admin/products/add" method="post">
 			<input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
 			<div class="row">
@@ -70,7 +87,7 @@
 					<div class="form-group">
 					
 						<label for="category">Select Category</label> 
-						<select class="form-control border border-warning" name="categoryid" required>
+						<select class="form-control" name="categoryid" required>
                             <option selected>Select a Category</option>
 							<c:forEach var="category" items="${categories}">
 								<option value="${category.id}">${category.name}</option>
@@ -108,14 +125,29 @@
 
 					</div>
 					<div class="form-group">
-						<img src="Product Images/one.jpg" alt="Hello" id="imgPreview" height="100px" width="100px"
-							style="margin-top: 20px" >
-					</div>
+
+    <img src="/images/one.png"
+         alt="Preview"
+         id="imgPreview"
+         width="180"
+         height="180"
+         style="
+         object-fit:cover;
+         border-radius:15px;
+         border:2px solid #ddd;
+         margin-top:20px;">
+
+</div>
 					<input type="hidden" name="imgName">
-					<input type="submit" class="btn btn-primary">
+					<input type="submit"
+       value="Add Product"
+       class="btn btn-success btn-lg btn-block">
 				</div>
 			</div>
 		</form>
+		</div>
+</div>
+
 	</div>
 
 	<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"

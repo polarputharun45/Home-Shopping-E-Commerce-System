@@ -11,41 +11,97 @@
           integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
     <title>User Login</title>
     <style>
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background-color: #f8f9fa;
-        }
-        .login-container {
-            max-width: 400px;
-            width: 100%;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            border-radius: 8px;
-            background: white;
-        }
-        .login-container .jumbotron {
-            border-radius: 8px;
-        }
-        .input-group-text {
-            background-color: #007bff;
-            color: white;
-            border-radius: 0.25rem 0 0 0.25rem;
-        }
-        .input-group-prepend .input-group-text {
-            border-right: 0;
-        }
-        .form-control {
-            border-radius: 0 0.25rem 0.25rem 0;
-        }
+        body{
+    margin:0;
+    padding:0;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #334155);
+
+    font-family:'Segoe UI',sans-serif;
+}
+
+.login-container{
+    width:520px;
+}
+
+.jumbotron{
+    background:white;
+    margin:0;
+}
+
+.shop-title{
+
+    text-align:center;
+
+    color:#f59e0b;
+
+    font-size:38px;
+
+    font-weight:bold;
+
+    margin-bottom:10px;
+}
+
+.shop-sub{
+
+    text-align:center;
+
+    color:#64748b;
+
+    margin-bottom:25px;
+}
+
+.input-group-text{
+
+    background:#f59e0b;
+
+    color:white;
+
+    border:none;
+}
+
+.form-control{
+    height:60px;
+    font-size:18px;
+}
+
+.login-btn{
+    height:60px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.login-btn:hover{
+
+    background:#e68a00;
+}
     </style>
 </head>
 <body>
 
 <div class="login-container p-4">
     <div class="jumbotron border p-4">
-        <h2 class="text-center">User Login</h2>
+        <h1 class="shop-title">
+HOME SHOPPING
+</h1>
+
+<p class="shop-sub">
+Fresh Groceries Delivered Fast
+</p>
+
+<h3 class="text-center mb-4">
+User Login
+</h3>
         <form action="/userloginvalidate" method="post">
             <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
             <div class="form-group">
@@ -67,7 +123,9 @@
                 </div>
             </div>
             <span>Don't have an account? <a class="linkControl" href="/register">Register here</a></span> <br><br>
-            <input type="submit" value="Login" class="btn btn-primary btn-block">
+            <input type="submit"
+       value="Login"
+       class="btn login-btn btn-block">
             <h3 class="text-center text-danger mt-3">${msg}</h3>
         </form>
     </div>

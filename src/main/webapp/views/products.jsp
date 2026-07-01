@@ -1,131 +1,266 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <!doctype html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport"
-	content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Products Management</title>
+
 <link rel="stylesheet"
-	href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
-	integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
-	crossorigin="anonymous">
+href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
 
-<title>Document</title>
+<style>
+
+body{
+    background:#f4f6f9;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.navbar{
+    background:#131921 !important;
+}
+
+.brand{
+    color:#ff9900 !important;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:25px 0;
+}
+
+.add-btn{
+    background:#28a745;
+    border:none;
+}
+
+.add-btn:hover{
+    background:#218838;
+}
+
+.table-container{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.table thead{
+    background:#232f3e;
+    color:white;
+}
+
+.product-img{
+    width:80px;
+    height:80px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.btn-warning{
+    color:white;
+}
+
+.search-box{
+    margin-bottom:15px;
+}
+
+</style>
+
 </head>
-<body class="bg-light">
-	<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-		<div class="container-fluid">
-			<a class="navbar-brand" href="#"> <img
-				th:src="@{/images/logo.png}" src="../static/images/logo.png"
-				width="auto" height="40" class="d-inline-block align-top" alt="" />
-			</a>
-			<button class="navbar-toggler" type="button" data-toggle="collapse"
-				data-target="#navbarSupportedContent"
-				aria-controls="navbarSupportedContent" aria-expanded="false"
-				aria-label="Toggle navigation">
-				<span class="navbar-toggler-icon"></span>
-			</button>
 
-			<div class="collapse navbar-collapse" id="navbarSupportedContent">
-				<ul class="navbar-nav mr-auto"></ul>
-				<ul class="navbar-nav">
-					<li class="nav-item active"><a class="nav-link" href="Dashboard">Home
-							Page</a></li>
-					<li class="nav-item active"><a class="nav-link" href="logout">Logout</a>
-					</li>
+<body>
 
-				</ul>
-
-			</div>
-		</div>
-	</nav><br>
-	<div class="container-fluid">
-
-		<a style="margin: 20px 0" class="btn btn-primary"
-			href="/admin/products/add">Add Product</a><br>
-		<table class="table">
-
-			<tr>
-				<th scope="col">Serial No.</th>
-				<th scope="col">Product Name</th>
-				<th scope="col">Category</th>
-				<th scope="col">Preview</th>
-				<th scope="col">Quantity</th>
-				<th scope="col">Price</th>
-				<th scope="col">Weight</th>
-				<th scope="col">Descrption</th>
-				<th scope="col">Delete</th>
-				<th scope="col">Update</th>
-			</tr>
-			<tbody>
-
-				<c:forEach var="product" items="${products}">
-				<tr>
+<nav class="navbar navbar-expand-lg navbar-dark">
 
 
+<div class="container">
 
-					<td>
-						${product.id}
-					</td>
-					<td>
-						${product.name }
-					</td>
-					<td>
-						${product.category.name}
+    <a class="navbar-brand brand"
+       href="/admin/Dashboard">
 
-					</td>
+        Perishable Admin
 
-					<td><img src="${product.image}"
-						height="100px" width="100px"></td>
-					<td>
-						${product.quantity }
-					</td>
-					<td>S
-						${product.price }
-					</td>
-					<td>
-						${product.weight }
-					</td>
-					<td>
-						${product.description }
-					</td>
+    </a>
 
-					<td>
-					<form action="products/delete" method="post">
-							<input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
-							<input type="hidden" name="id" value="${product.id}">
-							<input type="submit" value="Delete" class="btn btn-danger">
-					</form>
-					</td>
-					<td>
-					<form action="products/update/${product.id}" method="get">
-                        <input type="submit" value="Update" class="btn btn-warning">
+    <ul class="navbar-nav ml-auto">
+
+        <li class="nav-item">
+            <a class="nav-link"
+               href="/admin/Dashboard">
+                Dashboard
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link"
+               href="/admin/logout">
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+
+</nav>
+
+<div class="container">
+
+
+<div class="page-header">
+
+    <h2> Product Management</h2>
+
+    <a href="/admin/products/add"
+       class="btn add-btn text-white">
+
+        + Add Product
+
+    </a>
+
+</div>
+
+<input type="text"
+       id="searchInput"
+       class="form-control search-box"
+       placeholder="Search Product...">
+
+<div class="table-container">
+
+    <table class="table table-bordered table-hover">
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Image</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Weight</th>
+            <th>Description</th>
+            <th>Delete</th>
+            <th>Update</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <c:forEach var="product" items="${products}">
+
+            <tr>
+
+                <td>${product.id}</td>
+
+                <td>${product.name}</td>
+
+                <td>${product.category.name}</td>
+
+                <td>
+                    <img src="${product.image}"
+                         class="product-img">
+                </td>
+
+                <td>${product.quantity}</td>
+
+                <td>₹ ${product.price}</td>
+
+                <td>${product.weight}</td>
+
+                <td>${product.description}</td>
+
+                <td>
+
+                    <form action="products/delete"
+                          method="post">
+
+                        <input type="hidden"
+                               name="${_csrf.parameterName}"
+                               value="${_csrf.token}"/>
+
+                        <input type="hidden"
+                               name="id"
+                               value="${product.id}">
+
+                        <input type="submit"
+                               value="Delete"
+                               class="btn btn-danger btn-sm">
+
                     </form>
 
-					</td>
+                </td>
 
-				</tr>
-				</c:forEach>
+                <td>
 
-			</tbody>
-		</table>
+                    <form action="products/update/${product.id}"
+                          method="get">
 
-	</div>
+                        <input type="submit"
+                               value="Update"
+                               class="btn btn-warning btn-sm">
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+        </c:forEach>
+
+        </tbody>
+
+    </table>
+
+</div>
 
 
+</div>
 
-	<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
-		integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
-		crossorigin="anonymous"></script>
-	<script
-		src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-		integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
-		crossorigin="anonymous"></script>
-	<script
-		src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
-		integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
-		crossorigin="anonymous"></script>
+<script>
+
+document.getElementById("searchInput")
+.addEventListener("keyup", function() {
+
+    let value =
+    this.value.toLowerCase();
+
+    let rows =
+    document.querySelectorAll("tbody tr");
+
+    rows.forEach(row => {
+
+        row.style.display =
+        row.innerText
+           .toLowerCase()
+           .includes(value)
+           ? ""
+           : "none";
+
+    });
+
+});
+
+</script>
+
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
 </body>
 </html>

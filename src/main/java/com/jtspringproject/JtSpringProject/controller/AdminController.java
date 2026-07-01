@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,18 +28,24 @@ import com.jtspringproject.JtSpringProject.services.userService;
 public class AdminController {
 
 	private final userService userService;
-	private final categoryService categoryService;
-	private final productService productService;
+private final categoryService categoryService;
+private final productService productService;
+private final PasswordEncoder passwordEncoder;
 	private static final String REDIRECT_ADMIN_PRODUCTS = "redirect:/admin/products";
 	private static final String REDIRECT_ADMIN_CATEGORIES = "redirect:/admin/categories";
 	private static final String VIEW_CATEGORIES = "categories";
 
 	@Autowired
-	public AdminController(userService userService, categoryService categoryService, productService productService) {
-		this.userService = userService;
-		this.categoryService = categoryService;
-		this.productService = productService;
-	}
+public AdminController(userService userService,
+                       categoryService categoryService,
+                       productService productService,
+                       PasswordEncoder passwordEncoder) {
+
+    this.userService = userService;
+    this.categoryService = categoryService;
+    this.productService = productService;
+    this.passwordEncoder = passwordEncoder;
+}
 
 	@GetMapping("/index")
 	public String index(Model model) {
@@ -55,6 +62,35 @@ public class AdminController {
 		}
 		return mv;
 	}
+	@PostMapping("/loginvalidate")
+public String adminLoginValidate(@RequestParam String username,
+                                 @RequestParam String password) {
+
+    User user = userService.getUserByUsername(username);
+
+    System.out.println("Entered Username : " + username);
+    System.out.println("Entered Password : " + password);
+
+    if (user != null) {
+
+        System.out.println("DB Username : " + user.getUsername());
+        System.out.println("DB Password : " + user.getPassword());
+        System.out.println("DB Role : " + user.getRole());
+
+        boolean matched =
+                passwordEncoder.matches(password, user.getPassword());
+
+        System.out.println("Password Match : " + matched);
+
+        if (matched &&
+            "ROLE_ADMIN".equals(user.getRole())) {
+
+            return "redirect:/admin/Dashboard";
+        }
+    }
+
+    return "redirect:/admin/login?error=true";
+}
 
 	@GetMapping(value = { "/", "Dashboard" })
 	public ModelAndView adminHome() {

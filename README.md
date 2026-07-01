@@ -1,232 +1,324 @@
-<a href="https://trendshift.io/repositories/151" target="_blank"><img src="https://trendshift.io/api/badge/repositories/151" alt="jaygajera17%2FE-commerce-project-springBoot | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+# 🛒 Perishable E-Commerce Shopping System
 
-# E-commerce Spring Boot (JSP + Hibernate)
+A full-stack **E-Commerce Web Application** developed using **Spring Boot**, **Spring Security**, **Hibernate (JPA)**, **JSP**, and **MySQL**. The application provides a seamless shopping experience for customers while enabling administrators to efficiently manage products, categories, and customers through a secure dashboard.
 
-Production-oriented Java e-commerce web application built with Spring Boot, JSP, Spring Security, and Hibernate SessionFactory.
+---
 
-This project follows a layered MVC architecture and supports role-based access for admin and customer workflows.
+## 📖 Overview
 
-<br/><br/>
+The **Perishable E-Commerce Shopping System** is designed to simplify online grocery shopping. It follows the **MVC architecture** and implements **role-based authentication** using Spring Security.
 
-<h1>🛒 E-Commerce Spring Boot</h1>
- 
-<p>A production-oriented Java e-commerce web application built with Spring Boot, JSP, Spring Security, and Hibernate — featuring role-based access for admin and customer workflows.</p>
-<br/>
-<!-- Badges Row 1: Community -->
-<p>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/stargazers">
-    <img src="https://img.shields.io/github/stars/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=f5a623&label=Stars" alt="Stars"/>
-  </a>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/network/members">
-    <img src="https://img.shields.io/github/forks/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=4a90d9&label=Forks" alt="Forks"/>
-  </a>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/issues">
-    <img src="https://img.shields.io/github/issues/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=e05c5c&label=Issues" alt="Issues"/>
-  </a>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/pulls">
-    <img src="https://img.shields.io/github/issues-pr/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=8e44ad&label=Pull+Requests" alt="Pull Requests"/>
-  </a>
-  <a href="https://github.com/jaygajera17/E-commerce-project-springBoot/graphs/contributors">
-    <img src="https://img.shields.io/github/contributors/jaygajera17/E-commerce-project-springBoot?style=flat-square&logo=github&labelColor=1a1a2e&color=27ae60&label=Contributors" alt="Contributors"/>
-  </a>
+The application consists of two separate modules:
+
+- 👤 **Customer Module** – Register, Login, Browse Products, Search Products, Shopping Cart
+- 👨‍💼 **Admin Module** – Secure Dashboard, Product Management, Category Management, Customer Management
+
+---
+
+# ✨ Features
+
+## 👤 Customer Module
+
+- User Registration
+- Secure Login
+- Browse Products
+- Search Products
+- Add Products to Cart
+- View Shopping Cart
+- Remove Products from Cart
+- Session-based Authentication
+
+---
+
+## 👨‍💼 Admin Module
+
+- Secure Admin Login
+- Admin Dashboard
+- Category Management
+- Product Management
+- Customer Management
+- Add New Products
+- Update Products
+- Delete Products
+
+---
+
+# 🛠️ Technology Stack
+
+| Category | Technologies |
+|-----------|--------------|
+| Programming Language | Java |
+| Backend | Spring Boot, Spring MVC |
+| Security | Spring Security |
+| ORM | Hibernate (JPA) |
+| Database | MySQL |
+| Frontend | HTML5, CSS3, Bootstrap 4, JavaScript |
+| View Engine | JSP, JSTL |
+| Build Tool | Maven |
+| IDE | IntelliJ IDEA / VS Code / STS |
+
+---
+
+# 📸 Application Screenshots
+
+## 🏠 Home Page
+
+The landing page displays all available products.
+
+<p align="center">
+<img src="screenshots/home.png" width="900">
 </p>
 
-<br/>
+---
 
-## Highlights
+## 🔐 User Login
 
-- Server-rendered e-commerce app (JSP views)
-- Spring Security authentication and role-based authorization
-- Custom Hibernate SessionFactory configuration (non-Spring-Data JPA runtime)
-- MySQL-backed persistence with DAO and service layers
-- Admin modules for products, categories, and customer listing
-- User modules for registration, login, profile management, and product browsing
-- Jenkins pipeline file included for CI/CD bootstrap
+Customers can securely log in to access shopping features.
 
-## Tech Stack
-
-<p>
-  <img src="https://img.shields.io/badge/Java-11-ED8B00?style=flat-square&logo=openjdk&logoColor=white&labelColor=1a1a2e" alt="Java 11"/>
-  <img src="https://img.shields.io/badge/Spring%20Boot-2.6.4-6DB33F?style=flat-square&logo=springboot&logoColor=white&labelColor=1a1a2e" alt="Spring Boot"/>
-  <img src="https://img.shields.io/badge/Spring%20Security-5.x-6DB33F?style=flat-square&logo=springsecurity&logoColor=white&labelColor=1a1a2e" alt="Spring Security"/>
-  <img src="https://img.shields.io/badge/Hibernate-ORM-59666C?style=flat-square&logo=hibernate&logoColor=white&labelColor=1a1a2e" alt="Hibernate"/>
-  <img src="https://img.shields.io/badge/MySQL-8.x-4479A1?style=flat-square&logo=mysql&logoColor=white&labelColor=1a1a2e" alt="MySQL"/>
-  <img src="https://img.shields.io/badge/Maven-Build-C71A36?style=flat-square&logo=apachemaven&logoColor=white&labelColor=1a1a2e" alt="Maven"/>
+<p align="center">
+<img src="screenshots/user-login.png" width="450">
 </p>
 
-- Java 11
-- Spring Boot 2.6.4
-- Spring MVC
-- Spring Security
-- Hibernate ORM (via `LocalSessionFactoryBean`)
-- JSP + JSTL + Tomcat Jasper
-- MySQL 8 connector
-- Maven
+---
 
-## Project Structure
+## 📝 User Registration
 
-```text
-src/main/java/com/jtspringproject/JtSpringProject/
-  configuration/     # Security config
-  controller/        # MVC controllers
-  dao/               # Data access layer
-  models/            # Entities
-  services/          # Business layer
-  repository/        # Spring Data repository (partial)
-  HibernateConfiguration.java
-  JtSpringProjectApplication.java
-src/main/resources/
-  application.properties
-src/main/webapp/views/
-  *.jsp
-basedata.sql
-pom.xml
-```
+New users can create an account before shopping.
 
-## Getting Started
+<p align="center">
+<img src="screenshots/user-register.png" width="450">
+</p>
 
-### Prerequisites
+---
 
-- Java 11+
-- Maven 3.8+
-- MySQL or MariaDB
+## 🛍️ Products Page
 
-### 1) Clone and move into project
+Browse products with images, pricing, and categories.
+
+<p align="center">
+<img src="screenshots/products-page.png" width="900">
+</p>
+
+---
+
+## 🛒 Shopping Cart
+
+View products added to the cart and remove items when required.
+
+<p align="center">
+<img src="screenshots/cart.png" width="900">
+</p>
+
+---
+
+# 👨‍💼 Admin Module
+
+## 🔐 Admin Login
+
+Secure authentication for administrators.
+
+<p align="center">
+<img src="screenshots/admin-login.png" width="450">
+</p>
+
+---
+
+## 📊 Admin Dashboard
+
+Central dashboard for managing the entire application.
+
+<p align="center">
+<img src="screenshots/admin-dashboard.png" width="900">
+</p>
+
+---
+
+## 📂 Category Management
+
+Manage product categories by adding, updating, and deleting records.
+
+<p align="center">
+<img src="screenshots/category-management.png" width="900">
+</p>
+
+---
+
+## 📦 Product Management
+
+View and manage all products available in the system.
+
+<p align="center">
+<img src="screenshots/product-management.png" width="900">
+</p>
+
+---
+
+## ➕ Add New Product
+
+Add products by specifying category, price, quantity, weight, image URL, and description.
+
+<p align="center">
+<img src="screenshots/add-product.png" width="900">
+</p>
+
+---
+
+## 👥 Customer Management
+
+View all registered customers.
+
+<p align="center">
+<img src="screenshots/customer-management.png" width="900">
+</p>
+
+---
+
+# 🔒 Security
+
+The application uses **Spring Security** to implement authentication and authorization.
+
+### Customer Authentication
+
+- User Registration
+- Secure Login
+- BCrypt Password Encryption
+- Session Management
+
+### Admin Authentication
+
+- Role-Based Access Control
+- Secure Admin Login
+- Protected Dashboard
+- Restricted CRUD Operations
+
+---
+
+# 💾 Database
+
+The application uses **MySQL** as the relational database.
+
+### Main Tables
+
+- Customer
+- Product
+- Category
+- Cart
+
+Hibernate (JPA) is used to map Java entities with the database.
+
+---
+
+# 🚀 Getting Started
+
+## Clone the Repository
 
 ```bash
-git clone https://github.com/jaygajera17/E-commerce-project-springBoot.git
-cd E-commerce-project-springBoot
+git clone https://github.com/YOUR_GITHUB_USERNAME/E-commerce-project-springBoot.git
 ```
 
-### 2) Configure database
+## Open the Project
 
-Update `src/main/resources/application.properties`:
+Import the project into:
+
+- IntelliJ IDEA
+- Spring Tool Suite (STS)
+- Visual Studio Code
+
+---
+
+## Configure Database
+
+Create a MySQL database and update your credentials in:
 
 ```properties
-db.driver=com.mysql.cj.jdbc.Driver
-db.url=jdbc:mysql://localhost:3306/ecommjava?createDatabaseIfNotExist=true
-db.username=your_db_user
-db.password=your_db_password
-
-hibernate.dialect=org.hibernate.dialect.MySQL5Dialect
-hibernate.show_sql=true
-hibernate.hbm2ddl.auto=update
-entitymanager.packagesToScan=com
+src/main/resources/application.properties
 ```
 
-### 3) Optional: seed sample data
+Example:
 
-Run `basedata.sql` against your database if you want initial categories/users/products.
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/ecommerce
+spring.datasource.username=root
+spring.datasource.password=your_password
 
-Note: sample credentials in `basedata.sql` are development-only defaults.
+spring.jpa.hibernate.ddl-auto=update
+```
 
-### 4) Run the app
+---
+
+## Run the Application
+
+Using Maven:
 
 ```bash
-mvn clean package
 mvn spring-boot:run
 ```
 
-App URL: http://localhost:8080/
+Or run the main Spring Boot application from your IDE.
 
-## IDE Notes (IntelliJ)
+---
 
-If JSP views are not resolved, set the run configuration working directory to `$MODULE_WORKING_DIR$`.
+## Access the Application
 
-## Core Endpoints
+### Customer Module
 
-### Public/User
-
-- `/`
-- `/login`
-- `/register`
-- `/newuserregister`
-- `/user/products`
-- `/profileDisplay`
-
-### Admin
-
-- `/admin/`
-- `/admin/Dashboard`
-- `/admin/products`
-- `/admin/categories`
-- `/admin/customers`
-
-## Security Model
-
-- Admin routes under `/admin/**` require role `ADMIN`
-- User routes require role `USER`
-- Login pages:
-  - Admin: `/admin/login`
-  - User: `/login`
-- CSRF protection is enabled for form submissions
-
-## Build and Test
-
-```bash
-mvn clean verify
+```
+http://localhost:8080
 ```
 
-Notes:
+### Admin Module
 
-- `mvn test` requires a reachable database because context startup initializes Hibernate and datasource beans.
+```
+http://localhost:8080/admin/login
+```
 
-## CI/CD
+---
 
-A Jenkins pipeline is included in `jenkins file` with stages for:
+# 📌 Future Enhancements
 
-- Checkout
-- Build
-- Test
-- Deploy (template placeholder)
+- Online Payment Gateway
+- Order Management
+- Wishlist
+- Product Reviews & Ratings
+- Order History
+- Email Notifications
+- Product Image Upload
+- Responsive Mobile Design
 
-Adjust branch, deployment steps, and credentials for your environment.
+---
 
-## Troubleshooting
+# 🤝 Contributing
 
-- `Could not resolve placeholder 'db.driver'`:
-  - Ensure all `db.*` keys exist in `application.properties`
-- JSP pages not rendering:
-  - Verify working directory and `spring.mvc.view.prefix=/views/`
-- Tests failing on startup:
-  - Start MySQL and verify connection credentials first
+Contributions are welcome!
 
-## Screenshots
+If you'd like to improve this project:
 
-![Preview 1](https://github.com/jaygajera17/E-commerce-project-springBoot/assets/81226571/02a04d3c-1fc9-418c-b231-639f6525d07e)
-![Preview 2](https://github.com/jaygajera17/E-commerce-project-springBoot/assets/81226571/24c4451b-43a6-4c23-a78a-786eab4303b0)
-![Preview 3](https://github.com/jaygajera17/E-commerce-project-springBoot/assets/81226571/93c1baeb-326c-450f-867e-a883900a6644)
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push the branch
+5. Open a Pull Request
 
-## Roadmap
+---
 
-See the full roadmap in [roadmap.md](roadmap.md).
+# 📄 License
 
-Current priorities:
+This project is intended for educational and learning purposes.
 
-- Solid foundation: CI, Docker Compose, contribution workflow, and test coverage.
-- Complete e-commerce domain: cart, checkout, auth, search, and API docs.
-- Industry patterns: caching, concurrency control, observability, and scalability.
-- Long-term architecture: event-driven patterns and microservice decomposition guide.
+---
 
-## Demo
+# 👨‍💻 Author
 
-demo video: https://youtu.be/c6WWdINWSlI
+**POLARPU THARUN**
 
-## ⭐ Support This Project
+**B.Tech – Computer Science and Engineering (Artificial Intelligence & Machine Learning)**
 
-If this project helped you, please consider giving it a star on GitHub.
-Your support helps improve visibility and motivates future maintenance.
+Kalasalingam Academy of Research and Education
 
-## Star History
-
-<a href="https://www.star-history.com/?repos=jaygajera17%2FE-commerce-project-springBoot&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=jaygajera17/E-commerce-project-springBoot&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=jaygajera17/E-commerce-project-springBoot&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=jaygajera17/E-commerce-project-springBoot&type=date&legend=top-left" />
- </picture>
-</a>
+---
 
 <div align="center">
-  <sub>Built as a college project · Grown into a community resource · Maintained with ❤️</sub>
+
+⭐ **If you found this project helpful, consider giving it a Star!** ⭐
+
 </div>
